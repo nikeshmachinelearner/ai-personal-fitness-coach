@@ -9,3 +9,16 @@ Fitness profile endpoint
 Input validation using Pydantic
 /
 I implemented a fitness profile API using FastAPI and Pydantic. The API validates user fitness data such as age, weight, and height before it enters the application, preventing invalid data from affecting future calculations./
+
+I implemented a reusable Fitness Metrics Engine that calculates BMI from validated user profile data and classifies users into standard BMI categories. The business logic was separated from API routes to improve maintainability and scalability.
+
+
+## Features
+
+- Profile Validation
+- BMI Calculator
+- BMR Calculator
+- TDEE Calculator
+- Goal-Based Calories
+
+I built a calorie recommendation engine using the Mifflin-St Jeor equation for BMR and activity-based TDEE calculations. The API provides personalized calorie targets for fat loss, maintenance, and muscle gain while keeping business logic separated from API routes.

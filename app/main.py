@@ -1,6 +1,11 @@
 from fastapi import FastAPI
 from app.models import FitnessProfile
 from app.services import calculate_bmi, bmi_category
+from app.services import (
+    calculate_bmr,
+    calculate_tdee,
+    calorie_goal
+)
 
 
 
@@ -36,3 +41,32 @@ def calculate_user_bmi(profile: FitnessProfile):
         "bmi": bmi,
         "category": category
     }
+
+@app.post("/calories")
+def calorie_calculator(profile: FitnessProfile):
+
+    bmr = calculate_bmr(
+        profile.weight,
+        profile.height,
+        profile.age,
+        profile.gender
+    )
+
+    tdee = calculate_tdee(
+        bmr,
+        profile.activity_level
+    )
+
+    target = calorie_goal(
+        tdee,
+        profile.goal
+    )
+
+    return {
+        "name": profile.name,
+        "bmr": bmr,
+        "tdee": tdee,
+        "goal": profile.goal,
+        "recommended_calories": target
+    }
+
