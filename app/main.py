@@ -8,7 +8,15 @@ from app.services import (
 )
 
 from app.services import generate_workout_plan
+from app.database import engine
+from app.db_models import Base
+from sqlalchemy.orm import Session
+from fastapi import Depends
 
+from app.database import get_db
+from app.db_models import User
+
+Base.metadata.create_all(bind=engine)
 
 
 app = FastAPI()
@@ -84,3 +92,32 @@ def workout_plan(profile: FitnessProfile):
         "goal": profile.goal,
         "workout_plan": plan
     }
+
+@app.post("/users")
+def create_user(
+    profile: FitnessProfile,
+    db: Session = Depends(get_db)
+):
+
+    user = User(
+        name=profile.name,
+        gender=profile.gender,
+        age=profile.age,
+        weight=profile.weight,
+        height=profile.height,
+        activity_level=profile.activity_level,
+        goal=profile.goal
+    )
+
+    db.add(user)
+
+    db.commit()                                                                                   
+
+    db.refresh(user)
+
+    return {
+        "id": user.id,
+        "name": user.name
+    }
+
+
