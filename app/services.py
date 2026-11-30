@@ -63,3 +63,37 @@ def calorie_goal(tdee, goal):
 
     return tdee
 
+#generate workout plan
+
+def generate_workout_plan(goal):
+
+    goal = goal.lower()
+
+    plans = {
+        "fat_loss": {
+            "days_per_week": 5,
+            "cardio": "30-45 minutes",
+            "strength_training": True,
+            "focus": "calorie burning"
+        },
+
+        "muscle_gain": {
+            "days_per_week": 6,
+            "cardio": "10-15 minutes",
+            "strength_training": True,
+            "focus": "hypertrophy"
+        },
+
+        "maintenance": {
+            "days_per_week": 4,
+            "cardio": "20 minutes",
+            "strength_training": True,
+            "focus": "general fitness"
+        }
+    }
+
+    return plans.get(
+        goal,
+        plans["maintenance"]
+    )
+

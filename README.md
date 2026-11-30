@@ -22,3 +22,12 @@ I implemented a reusable Fitness Metrics Engine that calculates BMI from validat
 - Goal-Based Calories
 
 I built a calorie recommendation engine using the Mifflin-St Jeor equation for BMR and activity-based TDEE calculations. The API provides personalized calorie targets for fat loss, maintenance, and muscle gain while keeping business logic separated from API routes.
+
+## Fitness Coaching Features
+
+- BMI calculator
+- Calorie calculator
+- Workout recommendation engine
+
+I built a rule-based workout recommendation engine that generates personalized workout plans based on user fitness goals. The system is modular, testable, and prepared for future AI-driven personalization.
+

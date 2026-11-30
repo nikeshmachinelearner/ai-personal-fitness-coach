@@ -7,6 +7,8 @@ from app.services import (
     calorie_goal
 )
 
+from app.services import generate_workout_plan
+
 
 
 app = FastAPI()
@@ -70,3 +72,15 @@ def calorie_calculator(profile: FitnessProfile):
         "recommended_calories": target
     }
 
+@app.post("/workout-plan")
+def workout_plan(profile: FitnessProfile):
+
+    plan = generate_workout_plan(
+        profile.goal
+    )
+
+    return {
+        "name": profile.name,
+        "goal": profile.goal,
+        "workout_plan": plan
+    }
