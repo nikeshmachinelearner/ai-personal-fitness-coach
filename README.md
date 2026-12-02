@@ -31,3 +31,17 @@ I built a calorie recommendation engine using the Mifflin-St Jeor equation for B
 
 I built a rule-based workout recommendation engine that generates personalized workout plans based on user fitness goals. The system is modular, testable, and prepared for future AI-driven personalization.
 
+Database
+SQLite
+SQLAlchemy ORM
+Persistent user storage
+
+User Management
+Create user
+Get all users
+Get user by ID
+Update user
+Delete user
+
+I implemented full RESTful CRUD functionality using FastAPI, SQLAlchemy, and SQLite. The API supports creating, retrieving, updating, and deleting fitness users while handling invalid requests through appropriate HTTP status codes.
+
