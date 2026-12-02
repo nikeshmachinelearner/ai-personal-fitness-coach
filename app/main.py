@@ -1,30 +1,38 @@
-from fastapi import FastAPI
-from app.models import FitnessProfile
-from app.services import calculate_bmi, bmi_category
-from app.services import (
-    calculate_bmr,
-    calculate_tdee,
-    calorie_goal
+from fastapi import FastAPI, Depends, HTTPException
+from sqlalchemy.orm import Session
+
+from app.models import (
+    FitnessProfile,
+    UserRegister,
+    UserLogin
 )
 
-from app.services import generate_workout_plan
-from app.database import engine
-from app.db_models import Base
-from sqlalchemy.orm import Session
-from fastapi import Depends
-from fastapi import HTTPException
+from app.services import (
+    calculate_bmi,
+    bmi_category,
+    calculate_bmr,
+    calculate_tdee,
+    calorie_goal,
+    generate_workout_plan
+)
 
+from app.database import (
+    engine,
+    get_db
+)
 
-from app.database import get_db
-from app.db_models import User
-from app.auth import hash_password
-from app.models import UserRegister
+from app.db_models import (
+    Base,
+    User
+)
 
-
-
+from app.auth import (
+    hash_password,
+    verify_password,
+    create_access_token
+)
 
 Base.metadata.create_all(bind=engine)
-
 
 app = FastAPI()
 
@@ -261,6 +269,47 @@ def register_user(
     }
 
 
+@app.post("/login")
+def login(
+    login_data: UserLogin,
+    db: Session = Depends(get_db)
+):
 
+    user = (
+        db.query(User)
+        .filter(
+            User.email == login_data.email
+        )
+        .first()
+    )
+
+    if not user:
+        raise HTTPException(
+            status_code=401,
+            detail="Invalid credentials"
+        )
+
+    valid_password = verify_password(
+        login_data.password,
+        user.password
+    )
+
+    if not valid_password:
+        raise HTTPException(
+            status_code=401,
+            detail="Invalid credentials"
+        )
+
+    token = create_access_token(
+        {
+            "sub": str(user.id),
+            "email": user.email
+        }
+    )
+
+    return {
+        "access_token": token,
+        "token_type": "bearer"
+    }
 
 
