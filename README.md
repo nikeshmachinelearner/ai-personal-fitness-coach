@@ -45,3 +45,18 @@ Delete user
 
 I implemented full RESTful CRUD functionality using FastAPI, SQLAlchemy, and SQLite. The API supports creating, retrieving, updating, and deleting fitness users while handling invalid requests through appropriate HTTP status codes.
 
+I designed a weight-tracking subsystem using FastAPI, SQLAlchemy, and JWT authentication. Users can store historical weight measurements linked to their accounts and retrieve their weight history for future analytics and visualization features.
+
+Analytics
+Weight history
+Weight change
+Progress dashboard
+
+## Analytics
+
+- Weight history
+- Weight change
+- Progress dashboard
+
+I implemented a dashboard analytics API that calculates fitness progress from historical weight records. The application transforms raw measurements into actionable metrics such as weight change and overall progress, while keeping analytics logic isolated within a service layer.
+

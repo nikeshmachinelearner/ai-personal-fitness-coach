@@ -97,3 +97,28 @@ def generate_workout_plan(goal):
         plans["maintenance"]
     )
 
+
+def calculate_progress_stats(entries):
+
+    if not entries:
+        return {
+            "starting_weight": None,
+            "current_weight": None,
+            "weight_change": 0,
+            "total_entries": 0
+        }
+
+    starting_weight = entries[0].weight
+
+    current_weight = entries[-1].weight
+
+    weight_change = (
+        current_weight - starting_weight
+    )
+
+    return {
+        "starting_weight": starting_weight,
+        "current_weight": current_weight,
+        "weight_change": round(weight_change, 2),
+        "total_entries": len(entries)
+    }

@@ -1,5 +1,12 @@
 from fastapi import FastAPI, Depends, HTTPException
 from sqlalchemy.orm import Session
+from app.models import WeightEntryCreate
+from app.db_models import (
+    User,
+    WeightEntry
+)
+
+
 
 from app.models import (
     FitnessProfile,
@@ -36,6 +43,10 @@ from app.auth import (
 from fastapi.security import (
     HTTPBearer,
     HTTPAuthorizationCredentials
+)
+
+from app.services import (
+    calculate_progress_stats
 )
 
 
@@ -365,4 +376,68 @@ def read_current_user(
         "goal": user.goal
     }
 
+@app.post("/weight")
+def add_weight_entry(
+    entry: WeightEntryCreate,
+    current_user: User = Depends(get_current_user),
+    db: Session = Depends(get_db)
+):
+
+    weight_entry = WeightEntry(
+        user_id=current_user.id,
+        weight=entry.weight
+    )
+
+    db.add(weight_entry)
+
+    db.commit()
+
+    db.refresh(weight_entry)
+
+    return {
+        "message": "Weight recorded",
+        "weight": weight_entry.weight
+    }
+
+@app.get("/weight-history")
+def get_weight_history(
+    current_user: User = Depends(get_current_user),
+    db: Session = Depends(get_db)
+):
+
+    entries = (
+        db.query(WeightEntry)
+        .filter(
+            WeightEntry.user_id
+            == current_user.id
+        )
+        .all()
+    )
+
+    return entries
+
+
+@app.get("/dashboard")
+def dashboard(
+    current_user: User = Depends(get_current_user),
+    db: Session = Depends(get_db)
+):
+
+    entries = (
+        db.query(WeightEntry)
+        .filter(
+            WeightEntry.user_id
+            == current_user.id
+        )
+        .order_by(
+            WeightEntry.recorded_at
+        )
+        .all()
+    )
+
+    stats = calculate_progress_stats(
+        entries
+    )
+
+    return stats
 

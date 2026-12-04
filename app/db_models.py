@@ -23,3 +23,28 @@ class User(Base):
 
     activity_level = Column(String)
     goal = Column(String)
+
+from sqlalchemy import DateTime, ForeignKey
+from datetime import datetime
+
+class WeightEntry(Base):
+
+    __tablename__ = "weight_entries"
+
+    id = Column(
+        Integer,
+        primary_key=True,
+        index=True
+    )
+
+    user_id = Column(
+        Integer,
+        ForeignKey("users.id")
+    )
+
+    weight = Column(Float)
+
+    recorded_at = Column(
+        DateTime,
+        default=datetime.utcnow
+    )
