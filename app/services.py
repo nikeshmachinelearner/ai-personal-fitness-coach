@@ -122,3 +122,55 @@ def calculate_progress_stats(entries):
         "weight_change": round(weight_change, 2),
         "total_entries": len(entries)
     }
+
+
+def nutrition_recommendation(
+    weight,
+    tdee,
+    goal
+):
+
+    goal = goal.lower()
+
+    if goal == "fat_loss":
+
+        calories = tdee - 500
+
+        protein = weight * 2.2
+
+        fat = weight * 0.8
+
+    elif goal == "muscle_gain":
+
+        calories = tdee + 300
+
+        protein = weight * 2.0
+
+        fat = weight * 1.0
+
+    else:
+
+        calories = tdee
+
+        protein = weight * 1.8
+
+        fat = weight * 0.8
+
+    protein_calories = protein * 4
+
+    fat_calories = fat * 9
+
+    carb_calories = (
+        calories
+        - protein_calories
+        - fat_calories
+    )
+
+    carbs = carb_calories / 4
+
+    return {
+        "calories": round(calories),
+        "protein": round(protein),
+        "carbs": round(carbs),
+        "fat": round(fat)
+    }

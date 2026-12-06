@@ -60,3 +60,4 @@ Progress dashboard
 
 I implemented a dashboard analytics API that calculates fitness progress from historical weight records. The application transforms raw measurements into actionable metrics such as weight change and overall progress, while keeping analytics logic isolated within a service layer.
 
+

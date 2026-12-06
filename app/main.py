@@ -20,7 +20,9 @@ from app.services import (
     calculate_bmr,
     calculate_tdee,
     calorie_goal,
-    generate_workout_plan
+    generate_workout_plan,
+    calculate_progress_stats,
+    nutrition_recommendation
 )
 
 from app.database import (
@@ -30,8 +32,10 @@ from app.database import (
 
 from app.db_models import (
     Base,
-    User
+    User,
+    WeightEntry
 )
+
 
 from app.auth import (
     hash_password,
@@ -440,4 +444,36 @@ def dashboard(
     )
 
     return stats
+
+
+@app.post("/nutrition")
+def get_nutrition_plan(
+    profile: FitnessProfile
+):
+
+    bmr = calculate_bmr(
+        profile.weight,
+        profile.height,
+        profile.age,
+        profile.gender
+    )
+
+    tdee = calculate_tdee(
+        bmr,
+        profile.activity_level
+    )
+
+    nutrition = nutrition_recommendation(
+        profile.weight,
+        tdee,
+        profile.goal
+    )
+
+    return {
+        "goal": profile.goal,
+        **nutrition
+    }
+
+
+
 
