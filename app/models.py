@@ -33,3 +33,14 @@ class WeightEntryCreate(BaseModel):
         gt=0
     )
 
+
+class ChatRequest(BaseModel):
+    message: str
+
+
+
+class ChatResponse(BaseModel):
+    response: str
+
+
+
