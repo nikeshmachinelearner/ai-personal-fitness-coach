@@ -1,9 +1,22 @@
-# app/db_models.py
+from datetime import datetime, timezone
 
-from sqlalchemy import Column, Integer, String, Float
+from sqlalchemy import (
+    Column,
+    DateTime,
+    Float,
+    ForeignKey,
+    Integer,
+    String,
+    Text,
+)
 from sqlalchemy.orm import declarative_base
 
+
 Base = declarative_base()
+
+
+def utc_now():
+    return datetime.now(timezone.utc)
 
 
 class User(Base):
@@ -11,25 +24,78 @@ class User(Base):
 
     id = Column(Integer, primary_key=True, index=True)
 
-    name = Column(String)
-    email = Column(String, unique=True, index=True)
-    password = Column(String)
+    name = Column(String(100), nullable=False)
 
-    gender = Column(String)
-    age = Column(Integer)
+    email = Column(
+        String(255),
+        unique=True,
+        index=True,
+        nullable=False,
+    )
 
-    weight = Column(Float)
-    height = Column(Float)
+    password = Column(String(255), nullable=False)
 
-    activity_level = Column(String)
-    goal = Column(String)
+    gender = Column(String(30), nullable=False)
+    age = Column(Integer, nullable=False)
 
-from sqlalchemy import DateTime, ForeignKey
-from datetime import datetime
+    weight = Column(Float, nullable=False)
+    height = Column(Float, nullable=False)
+
+    activity_level = Column(String(30), nullable=False)
+    goal = Column(String(30), nullable=False)
+
+    created_at = Column(
+        DateTime(timezone=True),
+        default=utc_now,
+        nullable=False,
+    )
+
 
 class WeightEntry(Base):
-
     __tablename__ = "weight_entries"
+
+    id = Column(Integer, primary_key=True, index=True)
+
+    user_id = Column(
+        Integer,
+        ForeignKey("users.id"),
+        nullable=False,
+        index=True,
+    )
+
+    weight = Column(Float, nullable=False)
+
+    recorded_at = Column(
+        DateTime(timezone=True),
+        default=utc_now,
+        nullable=False,
+    )
+
+
+class ChatHistory(Base):
+    __tablename__ = "chat_history"
+
+    id = Column(Integer, primary_key=True, index=True)
+
+    user_id = Column(
+        Integer,
+        ForeignKey("users.id"),
+        nullable=False,
+        index=True,
+    )
+
+    user_message = Column(Text, nullable=False)
+    ai_response = Column(Text, nullable=False)
+
+    created_at = Column(
+        DateTime(timezone=True),
+        default=utc_now,
+        nullable=False,
+    )
+
+class Goal(Base):
+
+    __tablename__ = "goals"
 
     id = Column(
         Integer,
@@ -42,9 +108,4 @@ class WeightEntry(Base):
         ForeignKey("users.id")
     )
 
-    weight = Column(Float)
-
-    recorded_at = Column(
-        DateTime,
-        default=datetime.utcnow
-    )
+    target_weight = Column(Float)

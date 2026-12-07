@@ -1,35 +1,44 @@
-from passlib.context import CryptContext
-from jose import jwt, JWTError
-from datetime import datetime, timedelta
+import os
+from datetime import datetime, timedelta, timezone
 
-SECRET_KEY = "change-this-later"
+from jose import JWTError, jwt
+from passlib.context import CryptContext
+
+
+SECRET_KEY = os.getenv(
+    "SECRET_KEY",
+    "development-only-secret-change-before-deployment",
+)
+
 ALGORITHM = "HS256"
+
 ACCESS_TOKEN_EXPIRE_MINUTES = 60
+
 
 pwd_context = CryptContext(
     schemes=["bcrypt"],
-    deprecated="auto"
+    deprecated="auto",
 )
 
-def hash_password(password: str):
+
+def hash_password(password: str) -> str:
     return pwd_context.hash(password)
 
 
 def verify_password(
     plain_password: str,
-    hashed_password: str
-):
+    hashed_password: str,
+) -> bool:
     return pwd_context.verify(
         plain_password,
-        hashed_password
+        hashed_password,
     )
 
 
-def create_access_token(data: dict):
-
+def create_access_token(data: dict) -> str:
     to_encode = data.copy()
 
-    expire = datetime.utcnow() + timedelta(
+    expire = datetime.now(timezone.utc) + timedelta(
         minutes=ACCESS_TOKEN_EXPIRE_MINUTES
     )
 
@@ -40,21 +49,24 @@ def create_access_token(data: dict):
     return jwt.encode(
         to_encode,
         SECRET_KEY,
-        algorithm=ALGORITHM
+        algorithm=ALGORITHM,
     )
 
+
 def verify_token(token: str):
-
     try:
-
         payload = jwt.decode(
             token,
             SECRET_KEY,
-            algorithms=[ALGORITHM]
+            algorithms=[ALGORITHM],
         )
+
+        user_id = payload.get("sub")
+
+        if user_id is None:
+            return None
 
         return payload
 
     except JWTError:
-
         return None

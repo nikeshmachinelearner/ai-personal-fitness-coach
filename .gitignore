@@ -1,4 +1,9 @@
 venv/
+.venv/
 __pycache__/
+*.pyc
 .env
-
+fitness.db
+.DS_Store
+.pytest_cache/
+.vscode/
